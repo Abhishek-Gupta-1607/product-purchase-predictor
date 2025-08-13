@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Product Purchase Predictor{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-chart-bar me-2"></i>
+                Analytics Dashboard
+            </h2>
+            <p class="text-center text-muted">Comprehensive insights into customer behavior and model performance</p>
+        </div>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        {{ error }}
+    </div>
+    {% elif not charts or not stats %}
+    <div class="alert alert-warning" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        Dashboard data not available. Please ensure the data files are properly generated.
+    </div>
+    {% else %}
+    <!-- Statistics Cards -->
+    <div class="row mb-5">
+        <div class="col-md-2 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ stats.total_samples }}</div>
+                <div class="stats-label">Total Samples</div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ stats.purchase_rate }}</div>
+                <div class="stats-label">Purchase Rate</div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ stats.avg_time_spent }}</div>
+                <div class="stats-label">Avg Time Spent</div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ stats.avg_age }}</div>
+                <div class="stats-label">Avg Age</div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ stats.avg_ads_clicked }}</div>
+                <div class="stats-label">Avg Ads Clicked</div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ stats.avg_previous_purchases }}</div>
+                <div class="stats-label">Avg Previous Purchases</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row">
+        <!-- Purchase Distribution -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-pie me-2"></i>
+                        Purchase Distribution
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="purchaseChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Age vs Purchase -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Age Distribution by Purchase
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="ageChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Time Spent vs Purchase -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>
+                        Time Spent vs Purchase
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="timeChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Importance -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-brain me-2"></i>
+                        Model Insights
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-primary">Logistic Regression</h6>
+                                <img src="{{ url_for('static', filename='logistic_regression_feature_importance.png') }}" 
+                                     class="img-fluid rounded" alt="Logistic Regression Feature Importance">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-success">Decision Tree</h6>
+                                <img src="{{ url_for('static', filename='decision_tree_feature_importance.png') }}" 
+                                     class="img-fluid rounded" alt="Decision Tree Feature Importance">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Performance -->
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-trophy me-2"></i>
+                        Model Performance Comparison
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-primary">Logistic Regression Confusion Matrix</h6>
+                                <img src="{{ url_for('static', filename='logistic_regression_confusion_matrix.png') }}" 
+                                     class="img-fluid rounded" alt="Logistic Regression Confusion Matrix">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center">
+                                <h6 class="text-success">Decision Tree Confusion Matrix</h6>
+                                <img src="{{ url_for('static', filename='decision_tree_confusion_matrix.png') }}" 
+                                     class="img-fluid rounded" alt="Decision Tree Confusion Matrix">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Insights -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Key Insights & Recommendations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Customer Behavior Insights:</h6>
+                            <ul>
+                                <li>Customers who spend more time on the website are more likely to purchase</li>
+                                <li>Higher engagement with ads correlates with increased purchase likelihood</li>
+                                <li>Previous purchase history is a strong indicator of future behavior</li>
+                                <li>Age demographics show varying purchase patterns</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-success">Business Recommendations:</h6>
+                            <ul>
+                                <li>Focus on increasing website engagement time</li>
+                                <li>Optimize ad placement and targeting strategies</li>
+                                <li>Implement customer loyalty programs</li>
+                                <li>Personalize experiences based on age demographics</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+// Purchase Distribution Chart
+{% if charts and charts.purchase_distribution %}
+const purchaseCtx = document.getElementById('purchaseChart').getContext('2d');
+new Chart(purchaseCtx, {
+    type: 'doughnut',
+    data: {
+        labels: {{ charts.purchase_distribution.labels | tojson }},
+        datasets: [{
+            data: {{ charts.purchase_distribution.values | tojson }},
+            backgroundColor: {{ charts.purchase_distribution.colors | tojson }},
+            borderWidth: 2,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+{% endif %}
+
+// Age vs Purchase Chart
+{% if charts and charts.age_purchase %}
+const ageCtx = document.getElementById('ageChart').getContext('2d');
+new Chart(ageCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ charts.age_purchase.labels | tojson }},
+        datasets: [{
+            label: 'Average Age',
+            data: {{ charts.age_purchase.values | tojson }},
+            backgroundColor: {{ charts.age_purchase.colors | tojson }},
+            borderWidth: 1,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Age (years)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+{% endif %}
+
+// Time Spent vs Purchase Chart
+{% if charts and charts.time_purchase %}
+const timeCtx = document.getElementById('timeChart').getContext('2d');
+new Chart(timeCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ charts.time_purchase.labels | tojson }},
+        datasets: [{
+            label: 'Average Time Spent (seconds)',
+            data: {{ charts.time_purchase.values | tojson }},
+            backgroundColor: {{ charts.time_purchase.colors | tojson }},
+            borderWidth: 1,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Time (seconds)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+{% endif %}
+</script>
+{% endblock %}
