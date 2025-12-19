@@ -118,6 +118,7 @@ data/*.csv
 models/*.pkl
 static/*.png
 .env
+
 target/
 __pycache__/
 *.pyc
