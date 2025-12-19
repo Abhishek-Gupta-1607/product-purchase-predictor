@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Product Purchase Predictor{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-chart-line me-3"></i>
+            Product Purchase Predictor
+        </h1>
+        <p class="lead mb-4">
+            Advanced Machine Learning models to predict customer purchase behavior in e-commerce
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('predict') }}" class="btn btn-light btn-lg">
+                <i class="fas fa-magic me-2"></i>Try Prediction
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-chart-bar me-2"></i>View Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-5">Key Features</h2>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h5 class="card-title">Machine Learning Models</h5>
+                    <p class="card-text">
+                        State-of-the-art Logistic Regression and Decision Tree models 
+                        trained on comprehensive e-commerce data.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h5 class="card-title">Real-time Predictions</h5>
+                    <p class="card-text">
+                        Get instant predictions on customer purchase likelihood 
+                        based on website behavior and demographics.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h5 class="card-title">Interactive Web Interface</h5>
+                    <p class="card-text">
+                        Beautiful, responsive design that works seamlessly 
+                        on all devices and provides intuitive user experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-5">How It Works</h2>
+        </div>
+        
+        <div class="col-md-3 text-center mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h6>1. Data Collection</h6>
+                    <p class="small">Gather customer behavior data including time spent, clicks, and demographics</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 text-center mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h6>2. Model Training</h6>
+                    <p class="small">Train ML models using advanced algorithms and hyperparameter optimization</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 text-center mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h6>3. Prediction</h6>
+                    <p class="small">Input customer data and get instant purchase likelihood predictions</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 text-center mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h6>4. Analysis</h6>
+                    <p class="small">View detailed analytics and insights to optimize your e-commerce strategy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center">
+        <div class="card bg-gradient text-white">
+            <div class="card-body py-5">
+                <h3 class="mb-3">Ready to Predict Customer Behavior?</h3>
+                <p class="lead mb-4">
+                    Start using our advanced ML models to understand your customers better
+                </p>
+                <a href="{{ url_for('predict') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Get Started Now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+</style>
+{% endblock %}

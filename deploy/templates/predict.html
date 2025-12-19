@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Purchase - Product Purchase Predictor{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="row">
+        <!-- Prediction Form -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-magic me-2"></i>
+                        Customer Purchase Prediction
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" id="predictionForm">
+                        <div class="mb-3">
+                            <label for="time_spent" class="form-label">
+                                <i class="fas fa-clock me-2"></i>Time Spent on Website (seconds)
+                            </label>
+                            <input type="number" class="form-control" id="time_spent" name="time_spent" 
+                                   min="0" step="1" required placeholder="e.g., 300">
+                            <div class="form-text">Enter time in seconds</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="age" class="form-label">
+                                <i class="fas fa-user me-2"></i>Age
+                            </label>
+                            <input type="number" class="form-control" id="age" name="age" 
+                                   min="18" max="100" required placeholder="e.g., 25">
+                            <div class="form-text">Age between 18-100 years</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="gender" class="form-label">
+                                <i class="fas fa-venus-mars me-2"></i>Gender
+                            </label>
+                            <select class="form-select" id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ads_clicked" class="form-label">
+                                <i class="fas fa-mouse-pointer me-2"></i>Ads Clicked
+                            </label>
+                            <input type="number" class="form-control" id="ads_clicked" name="ads_clicked" 
+                                   min="0" step="1" required placeholder="e.g., 3">
+                            <div class="form-text">Number of advertisements clicked</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="previous_purchases" class="form-label">
+                                <i class="fas fa-shopping-cart me-2"></i>Previous Purchases
+                            </label>
+                            <input type="number" class="form-control" id="previous_purchases" name="previous_purchases" 
+                                   min="0" step="1" required placeholder="e.g., 2">
+                            <div class="form-text">Number of previous purchases</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="model" class="form-label">
+                                <i class="fas fa-brain me-2"></i>ML Model Selection
+                            </label>
+                            <select class="form-select" id="model" name="model" required>
+                                <option value="">Select Model</option>
+                                <option value="logistic_regression">Logistic Regression</option>
+                                <option value="decision_tree">Decision Tree</option>
+                            </select>
+                            <div class="form-text">Choose the machine learning model for prediction</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-magic me-2"></i>Predict Purchase Likelihood
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction Results -->
+        <div class="col-lg-6">
+            {% if success and prediction %}
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-chart-pie me-2"></i>
+                        Prediction Results
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        {% if prediction.prediction == 1 %}
+                        <div class="alert alert-success" role="alert">
+                            <h3 class="mb-2">
+                                <i class="fas fa-check-circle me-2"></i>
+                                High Purchase Likelihood
+                            </h3>
+                            <p class="mb-0">This customer is likely to make a purchase!</p>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-warning" role="alert">
+                            <h3 class="mb-2">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Low Purchase Likelihood
+                            </h3>
+                            <p class="mb-0">This customer is less likely to make a purchase.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="text-primary">{{ "%.1f"|format(prediction.probability * 100) }}%</h5>
+                                    <small class="text-muted">Purchase Probability</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="text-success">{{ "%.1f"|format(prediction.confidence * 100) }}%</h5>
+                                    <small class="text-muted">Model Confidence</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6><i class="fas fa-info-circle me-2"></i>Input Summary:</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Time Spent:</span>
+                                <strong>{{ input_data.time_spent }} seconds</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Age:</span>
+                                <strong>{{ input_data.age }} years</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Gender:</span>
+                                <strong>{{ input_data.gender }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Ads Clicked:</span>
+                                <strong>{{ input_data.ads_clicked }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Previous Purchases:</span>
+                                <strong>{{ input_data.previous_purchases }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Model Used:</span>
+                                <strong>{{ input_data.model.replace('_', ' ').title() }}</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-redo me-2"></i>Make Another Prediction
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        How to Use
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <h5>Instructions:</h5>
+                    <ol class="mb-3">
+                        <li>Fill in the customer information on the left</li>
+                        <li>Select your preferred ML model</li>
+                        <li>Click "Predict Purchase Likelihood"</li>
+                        <li>View the prediction results and insights</li>
+                    </ol>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-lightbulb me-2"></i>Tips for Better Predictions:</h6>
+                        <ul class="mb-0">
+                            <li>Ensure all fields are filled accurately</li>
+                            <li>Use realistic values for better results</li>
+                            <li>Try both models to compare predictions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function resetForm() {
+    document.getElementById('predictionForm').reset();
+    window.location.href = '{{ url_for("predict") }}';
+}
+
+// Form validation
+document.getElementById('predictionForm').addEventListener('submit', function(e) {
+    const timeSpent = document.getElementById('time_spent').value;
+    const age = document.getElementById('age').value;
+    const adsClicked = document.getElementById('ads_clicked').value;
+    const previousPurchases = document.getElementById('previous_purchases').value;
+    
+    if (timeSpent < 0 || age < 18 || age > 100 || adsClicked < 0 || previousPurchases < 0) {
+        e.preventDefault();
+        alert('Please enter valid values for all fields.');
+        return false;
+    }
+});
+</script>
+{% endblock %}

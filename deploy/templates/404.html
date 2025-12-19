@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Product Purchase Predictor{% endblock %}
+
+{% block content %}
+<div class="main-content text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-exclamation-triangle text-warning" style="font-size: 5rem;"></i>
+                    </div>
+                    
+                    <h1 class="display-1 text-muted mb-3">404</h1>
+                    <h2 class="mb-4">Page Not Found</h2>
+                    
+                    <p class="lead mb-4">
+                        Oops! The page you're looking for doesn't exist. 
+                        It might have been moved, deleted, or you entered the wrong URL.
+                    </p>
+                    
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                        <a href="{{ url_for('predict') }}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-magic me-2"></i>Try Prediction
+                        </a>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <p class="text-muted">
+                            If you believe this is an error, please 
+                            <a href="{{ url_for('contact') }}">contact us</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
