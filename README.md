@@ -220,5 +220,10 @@ For questions or support:
 - Chart.js for interactive visualizations
 
 ---
+## Branch1 Update
+Work in progress feature
+
+## Branch2 Update
+Completed documentation update
 
 **Made with ❤️ for Machine Learning enthusiasts and E-commerce professionals**
