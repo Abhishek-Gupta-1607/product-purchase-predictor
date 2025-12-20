@@ -226,4 +226,9 @@ Work in progress feature
 ## Branch2 Update
 Completed documentation update
 
+
+## Branch1 Update
+Work in progress feature
+
+
 **Made with ❤️ for Machine Learning enthusiasts and E-commerce professionals**
